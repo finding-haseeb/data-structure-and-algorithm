@@ -1,31 +1,28 @@
 class Solution {
 public:
-    vector<vector<int>> ans;
-
-    void solve(vector<int>& nums, vector<int>& curr, vector<bool>& used) {
-        if (curr.size() == nums.size()) {
-            ans.push_back(curr);
+    void solve(int idx,vector<int>& nums,vector<vector<int>>& ans)
+    {
+        if(idx==nums.size())
+        {
+            ans.push_back(nums);
             return;
         }
 
-        for (int i = 0; i < nums.size(); i++) {
-            if (used[i]) continue;
+        for(int i=idx;i<nums.size();i++)
+        {
+            swap(nums[idx],nums[i]);
 
-            used[i] = true;
-            curr.push_back(nums[i]);
+            solve(idx+1,nums,ans);
 
-            solve(nums, curr, used);
-
-            curr.pop_back();
-            used[i] = false;
+            swap(nums[idx],nums[i]);
         }
     }
 
-    vector<vector<int>> permute(vector<int>& nums) {
-        vector<int> curr;
-        vector<bool> used(nums.size(), false);
+    vector<vector<int>> permute(vector<int>& nums)
+    {
+        vector<vector<int>> ans;
 
-        solve(nums, curr, used);
+        solve(0,nums,ans);
 
         return ans;
     }
