@@ -10,20 +10,23 @@
  * };
  */
 class Solution {
-    void inorder( TreeNode* root , vector<int>& ans ) {
-        if ( root == nullptr) return ;
-
-        inorder ( root -> left , ans);
-        ans.push_back(root -> val);
-        inorder( root -> right , ans);
-    } 
 public:
     int kthSmallest(TreeNode* root, int k) {
-        vector<int> ans;
-        inorder( root, ans );
+        stack<TreeNode*>st;
+        TreeNode* curr = root;
 
-        int smallest = ans[k-1];
-        return smallest;
+        while( curr!= nullptr || !st.empty()) {
+            while( curr!= nullptr) {
+                st.push(curr);
+                curr = curr ->left;
+            }
+            curr = st.top();
+            st.pop();
+            k--;
+            if ( k==0) return curr-> val;
+            curr = curr -> right;
+        }
+        return -1;
         
     }
 };
