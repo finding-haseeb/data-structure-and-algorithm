@@ -1,47 +1,26 @@
 class Solution {
 public:
-    vector<int> asteroidCollision(vector<int>& asteroids) {
-        
-        int n = asteroids.size();
-        
-        stack<int> st;
-        
-        for(int i = 0; i < n; i++) {
-            
-            if(asteroids[i] > 0) {
-                st.push(asteroids[i]);
+    vector<int> asteroidCollision(vector<int>& arr) {
+        vector<int> st;
+
+        for(int i =0; i<arr.size(); i++) {
+            if(arr[i] > 0) {
+                st.push_back(arr[i]);
             }
-            
             else {
-                
-                while(!st.empty() && 
-                      st.top() > 0 && 
-                      st.top() < abs(asteroids[i])) {
-                    
-                    st.pop();
+                while(!st.empty() && st.back()>0 &&
+                      st.back()<abs(arr[i])) {
+                    st.pop_back();
                 }
-                
-                if(!st.empty() && 
-                   st.top() == abs(asteroids[i])) {
-                    
-                    st.pop();
+                if(!st.empty() && st.back()==abs(arr[i])) {
+                    st.pop_back();
                 }
-                
-                else if(st.empty() || st.top() < 0) {
-                    
-                    st.push(asteroids[i]);
+                else if(st.empty() || st.back()<0) {
+                    st.push_back(arr[i]);
                 }
             }
         }
-        
-        vector<int> ans(st.size());
-        
-        for(int i = ans.size() - 1; i >= 0; i--) {
-            
-            ans[i] = st.top();
-            st.pop();
-        }
-        
-        return ans;
+
+        return st;
     }
 };
